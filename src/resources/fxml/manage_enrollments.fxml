@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="academic.controller.ManageEnrollmentsController"
+      spacing="10">
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Student:" prefWidth="60"/>
+        <ComboBox fx:id="studentComboBox" promptText="Select Student" prefWidth="350"/>
+        <Label text="Course:" prefWidth="60"/>
+        <ComboBox fx:id="courseComboBox" promptText="Select Course" prefWidth="350"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <Button text="Enroll Student" onAction="#enrollStudent"
+               style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-padding: 8 15;"/>
+        <Button text="Update Grade" onAction="#showUpdateGradeDialog"
+               style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-padding: 8 15;"/>
+        <Button text="Drop Student" onAction="#dropStudent"
+               style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 8 15;"/>
+        <Button text="Refresh" onAction="#loadEnrollments"
+               style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-padding: 8 15;"/>
+    </HBox>
+
+    <TableView fx:id="enrollmentsTable" prefHeight="600">
+        <columns>
+            <TableColumn fx:id="enrollIdCol" text="ID" prefWidth="80"/>
+            <TableColumn fx:id="enrollStudentCol" text="Student" prefWidth="350"/>
+            <TableColumn fx:id="enrollCourseCol" text="Course" prefWidth="450"/>
+            <TableColumn fx:id="enrollGradeCol" text="Grade" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+</VBox>

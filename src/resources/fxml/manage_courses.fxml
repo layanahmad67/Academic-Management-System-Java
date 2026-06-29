@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="academic.controller.ManageCoursesController"
+      spacing="10">
+
+    <HBox spacing="10">
+        <Button text="Add Course" onAction="#showAddCourseDialog"
+               style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-padding: 8 15;"/>
+        <Button text="Edit Course" onAction="#showEditCourseDialog"
+               style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-padding: 8 15;"/>
+        <Button text="Delete Course" onAction="#deleteCourse"
+               style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 8 15;"/>
+        <Button text="Refresh" onAction="#loadCourses"
+               style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-padding: 8 15;"/>
+    </HBox>
+
+    <TableView fx:id="coursesTable" prefHeight="600">
+        <columns>
+            <TableColumn fx:id="courseIdCol" text="ID" prefWidth="80"/>
+            <TableColumn fx:id="courseCodeCol" text="Code" prefWidth="150"/>
+            <TableColumn fx:id="courseNameCol" text="Name" prefWidth="450"/>
+            <TableColumn fx:id="creditsCol" text="Credits" prefWidth="120"/>
+            <TableColumn fx:id="instructorNameCol" text="Instructor" prefWidth="300"/>
+        </columns>
+    </TableView>
+
+</VBox>

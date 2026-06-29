@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="academic.controller.StudentDashboardController"
+            prefHeight="800.0" prefWidth="1200.0">
+
+    <!-- Top: Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <Label fx:id="welcomeLabel" text="Welcome, Student"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="logoutButton" text="Logout" onAction="#handleLogout"
+                   style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 12px;"/>
+        </HBox>
+    </top>
+
+    <!-- Left: Navigation -->
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #34495e; -fx-padding: 20;">
+            <Button fx:id="myCoursesBtn" text="My Courses" onAction="#showMyCourses"
+                   prefWidth="150" prefHeight="35"
+                   style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 13px;"/>
+            <Button fx:id="registerCoursesBtn" text="Register for Courses" onAction="#showRegisterCourses"
+                   prefWidth="150" prefHeight="35"
+                   style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-size: 13px;"/>
+            <Button fx:id="myGradesBtn" text="My Grades" onAction="#showMyGrades"
+                   prefWidth="150" prefHeight="35"
+                   style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 13px;"/>
+            <Button fx:id="progressChartsBtn" text="Progress Charts" onAction="#showProgressCharts"
+                   prefWidth="150" prefHeight="35"
+                   style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-size: 13px;"/>
+            <Button fx:id="transcriptBtn" text="Export Transcript" onAction="#exportTranscript"
+                   prefWidth="150" prefHeight="35"
+                   style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 13px;"/>
+        </VBox>
+    </left>
+
+    <!-- Center: Content Area -->
+    <center>
+        <!-- StackPane to hold different views -->
+        <StackPane>
+
+            <!-- My Courses View -->
+            <VBox fx:id="myCoursesView" spacing="10" style="-fx-padding: 20;">
+                <Label fx:id="contentTitle" text="My Courses"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+
+                <TableView fx:id="coursesTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="courseCodeCol" text="Course Code" prefWidth="150"/>
+                        <TableColumn fx:id="courseNameCol" text="Course Name" prefWidth="400"/>
+                        <TableColumn fx:id="creditsCol" text="Credits" prefWidth="120"/>
+                        <TableColumn fx:id="instructorCol" text="Instructor" prefWidth="300"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- My Grades View -->
+            <VBox fx:id="myGradesView" spacing="10" style="-fx-padding: 20;" visible="false" managed="false">
+                <Label text="My Grades"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+
+                <TableView fx:id="gradesTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="gradesCourseCodeCol" text="Course Code" prefWidth="150"/>
+                        <TableColumn fx:id="gradesCourseNameCol" text="Course Name" prefWidth="400"/>
+                        <TableColumn fx:id="gradeCol" text="Grade" prefWidth="120"/>
+                        <TableColumn fx:id="gradesCreditsCol" text="Credits" prefWidth="120"/>
+                    </columns>
+                </TableView>
+
+                <!-- GPA Display -->
+                <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
+                    <Label fx:id="gpaLabel" text="GPA: 0.00"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Label fx:id="creditsLabel" text="Total Credits: 0"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Register for Courses View -->
+            <VBox fx:id="registerCoursesSection" spacing="10" style="-fx-padding: 20;" visible="false" managed="false">
+                <VBox spacing="5">
+                    <Label text="Course Registration"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                    <Label text="Green rows = Not enrolled (can enroll) | Red rows = Enrolled (can drop)"
+                           style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-padding: 0 0 5 0;"/>
+                </VBox>
+
+                <!-- Single Table showing all courses with enrollment status -->
+                <TableView fx:id="allCoursesTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="regCourseCodeCol" text="Course Code" prefWidth="150"/>
+                        <TableColumn fx:id="regCourseNameCol" text="Course Name" prefWidth="400"/>
+                        <TableColumn fx:id="regCreditsCol" text="Credits" prefWidth="120"/>
+                        <TableColumn fx:id="regInstructorCol" text="Instructor" prefWidth="300"/>
+                        <TableColumn fx:id="regStatusCol" text="Status" prefWidth="150"/>
+                    </columns>
+                </TableView>
+
+                <!-- Action Buttons -->
+                <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
+                    <Button text="Enroll in Selected Course" onAction="#enrollInCourse"
+                           style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                    <Button text="Drop Selected Course" onAction="#dropFromCourse"
+                           style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                    <Button text="Refresh" onAction="#showRegisterCourses"
+                           style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 20;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Progress Charts View -->
+            <VBox fx:id="chartsSection" spacing="15" style="-fx-padding: 20;" visible="false" managed="false">
+                <Label text="Academic Progress Charts"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+
+                <HBox spacing="20" alignment="CENTER" VBox.vgrow="ALWAYS">
+                    <!-- Grade Distribution Pie Chart -->
+                    <VBox spacing="10" alignment="CENTER">
+                        <Label text="Grade Distribution"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                        <PieChart fx:id="gradeDistributionChart" prefWidth="450" prefHeight="400"/>
+                    </VBox>
+
+                    <!-- Credits Progress Bar Chart -->
+                    <VBox spacing="10" alignment="CENTER">
+                        <Label text="Credits Progress"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                        <BarChart fx:id="creditsProgressChart" prefWidth="450" prefHeight="400">
+                            <xAxis>
+                                <CategoryAxis label="Category"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Credits"/>
+                            </yAxis>
+                        </BarChart>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+        </StackPane>
+    </center>
+
+</BorderPane>
